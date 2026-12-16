@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/* Thème sombre piloté par la classe .dark sur <html> (bouton dans l'en-tête) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html { -webkit-tap-highlight-color: transparent; }
+body { font-feature-settings: "kern"; }
+
+/* Coloration syntaxique C++ (Prism) */
+.code-cpp { color: #e2e8f0; }
+.code-cpp .token.comment { color: #7c8aa5; font-style: italic; }
+.code-cpp .token.string,
+.code-cpp .token.char { color: #a5d6a7; }
+.code-cpp .token.keyword { color: #c792ea; }
+.code-cpp .token.number,
+.code-cpp .token.boolean { color: #f78c6c; }
+.code-cpp .token.function { color: #82aaff; }
+.code-cpp .token.class-name { color: #ffcb6b; }
+.code-cpp .token.operator,
+.code-cpp .token.punctuation { color: #89ddff; }
+.code-cpp .token.macro,
+.code-cpp .token.directive,
+.code-cpp .token.directive-hash { color: #f07178; }
+
+/* Retournement des flash cards */
+.carte { perspective: 1200px; }
+.carte-inner { transition: transform 0.45s; transform-style: preserve-3d; }
+.carte-inner.retournee { transform: rotateY(180deg); }
+.carte-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.carte-verso { transform: rotateY(180deg); }
+
+/* Marge pour la barre de navigation mobile + encoche iPhone */
+.pb-nav { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
