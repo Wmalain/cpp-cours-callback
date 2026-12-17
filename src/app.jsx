@@ -1,5 +1,5 @@
 import { useEffect } from 'preact/hooks';
-import { Flashcards } from './components/Flashcards.jsx';
+import { FlashcardsCpp, FlashcardsGithub } from './components/Flashcards.jsx';
 import { Lecon } from './components/Lecon.jsx';
 import { Accueil, Exercices, Fiches } from './components/Pages.jsx';
 import { lecons } from './data/lecons.js';
@@ -11,6 +11,7 @@ const ONGLETS = [
   { route: 'fiches', icone: '✍️', label: 'Fiches' },
   { route: 'cartes', icone: '🃏', label: 'Cartes' },
   { route: 'exercices', icone: '🏋️', label: 'Exos' },
+  { route: 'github', icone: '🐙', label: 'GitHub' },
 ];
 
 export function App() {
@@ -30,7 +31,8 @@ export function App() {
   let contenu;
   if (page === 'lecon') contenu = <Lecon id={param} />;
   else if (page === 'fiches') contenu = <Fiches />;
-  else if (page === 'cartes') contenu = <Flashcards filtreInitial={param || 'toutes'} />;
+  else if (page === 'cartes') contenu = <FlashcardsCpp filtreInitial={param || 'toutes'} />;
+  else if (page === 'github') contenu = <FlashcardsGithub filtreInitial={param || 'toutes'} />;
   else if (page === 'exercices') contenu = <Exercices />;
   else contenu = <Accueil />;
 
@@ -47,7 +49,7 @@ export function App() {
           <nav class="mt-4 grid gap-1">
             {ONGLETS.map((o) => (
               <a key={o.route} href={`#/${o.route}`} class={`rounded-lg px-3 py-2 text-sm font-semibold ${ongletActif === o.route && page !== 'lecon' ? 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
-                {o.icone} {o.route === '' ? 'Accueil' : o.label === 'Exos' ? 'Exercices' : o.label}
+                {o.icone} {{ '': 'Accueil', exercices: 'Exercices', cartes: 'Flash cards C++', github: 'GitHub : comptes & Pages' }[o.route] || o.label}
               </a>
             ))}
           </nav>
@@ -85,7 +87,7 @@ export function App() {
         </div>
 
         {/* ---------- Barre de navigation du bas (téléphone) ---------- */}
-        <nav class="safe-bottom fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-slate-200 bg-white/95 backdrop-blur lg:hidden dark:border-slate-800 dark:bg-slate-950/95">
+        <nav class="safe-bottom fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-slate-200 bg-white/95 backdrop-blur lg:hidden dark:border-slate-800 dark:bg-slate-950/95">
           {ONGLETS.map((o) => (
             <a key={o.route} href={`#/${o.route}`} class={`flex min-h-16 flex-col items-center justify-center gap-0.5 text-xs font-semibold ${ongletActif === o.route ? 'text-sky-600 dark:text-sky-400' : 'text-slate-500'}`}>
               <span class="text-xl">{o.icone}</span>

@@ -1,5 +1,6 @@
 import { exercicesSynthese, lecons } from '../data/lecons.js';
 import { flashcards } from '../data/flashcards.js';
+import { cartesGithub } from '../data/flashcards-github.js';
 import { useProgres } from '../lib/progres.js';
 import { Exercice } from './Exercice.jsx';
 import { Retenir } from './Retenir.jsx';
@@ -75,6 +76,17 @@ export function Accueil() {
           );
         })}
       </ol>
+
+      <h3 class="mt-8 mb-3 text-lg font-bold text-slate-900 dark:text-white">Bonus</h3>
+      <a href="#/github" class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-violet-400 dark:border-slate-800 dark:bg-slate-900">
+        <span class="text-3xl">🐙</span>
+        <span>
+          <span class="block font-semibold">GitHub : comptes & Pages</span>
+          <span class="block text-sm text-slate-500 dark:text-slate-400">
+            {cartesGithub.length} cartes : plusieurs comptes en SSH, identité des commits, publier avec GitHub Pages.
+          </span>
+        </span>
+      </a>
 
       <div class="mt-6 rounded-2xl bg-slate-100 p-4 text-sm leading-relaxed dark:bg-slate-900">
         <p class="font-semibold">Méthode conseillée pour chaque leçon</p>

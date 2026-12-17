@@ -2,11 +2,21 @@ import { useMemo, useState } from 'preact/hooks';
 import Prism from 'prismjs';
 import 'prismjs/components/prism-c';
 import 'prismjs/components/prism-cpp';
+import 'prismjs/components/prism-bash';
+import 'prismjs/components/prism-yaml';
 
-export function Code({ x, titre, compact = false }) {
+const LIBELLES = { cpp: 'C++', bash: 'Terminal', yaml: 'YAML', js: 'JavaScript', texte: 'Texte' };
+const GRAMMAIRES = { cpp: 'cpp', bash: 'bash', yaml: 'yaml', js: 'javascript' };
+
+const echapper = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+export function Code({ x, titre, compact = false, lang = 'cpp' }) {
   const [wrap, setWrap] = useState(false);
   const [copie, setCopie] = useState(false);
-  const html = useMemo(() => Prism.highlight(x, Prism.languages.cpp, 'cpp'), [x]);
+  const html = useMemo(() => {
+    const g = GRAMMAIRES[lang];
+    return g ? Prism.highlight(x, Prism.languages[g], g) : echapper(x);
+  }, [x, lang]);
 
   const copier = async () => {
     try {
@@ -19,7 +29,7 @@ export function Code({ x, titre, compact = false }) {
   return (
     <figure class={`overflow-hidden rounded-xl border border-slate-800 bg-slate-900 shadow-sm ${compact ? '' : 'my-4'}`}>
       <figcaption class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/60 px-3 py-1.5 text-xs text-slate-400">
-        <span class="flex-1 truncate">{titre || 'C++'}</span>
+        <span class="flex-1 truncate">{titre || LIBELLES[lang] || lang}</span>
         <button
           type="button"
           onClick={() => setWrap(!wrap)}

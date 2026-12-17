@@ -18,6 +18,9 @@ body { font-feature-settings: "kern"; }
 .code-cpp .token.class-name { color: #ffcb6b; }
 .code-cpp .token.operator,
 .code-cpp .token.punctuation { color: #89ddff; }
+.code-cpp .token.atrule,
+.code-cpp .token.key,
+.code-cpp .token.variable { color: #82aaff; }
 .code-cpp .token.macro,
 .code-cpp .token.directive,
 .code-cpp .token.directive-hash { color: #f07178; }

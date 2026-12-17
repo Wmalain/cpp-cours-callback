@@ -11,9 +11,9 @@ export function T({ x }) {
         </code>
       );
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4)
-      return <strong key={i} class="font-semibold text-slate-900 dark:text-white">{part.slice(2, -2)}</strong>;
+      return <strong key={i} class="font-semibold text-slate-900 dark:text-white"><T x={part.slice(2, -2)} /></strong>;
     if (part.startsWith('*') && part.endsWith('*') && part.length > 2)
-      return <em key={i}>{part.slice(1, -1)}</em>;
+      return <em key={i}><T x={part.slice(1, -1)} /></em>;
     return part;
   });
 }
